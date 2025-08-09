@@ -25,6 +25,6 @@ replay_pid*
 
 # IntelliJ IDEA
 
-.idea/
+/.idea/
 *.iml
 out/
