@@ -1,7 +1,5 @@
-package edu.itba.class1.exchange.httpclient;
+package edu.itba.class1.exchange;
 
-import edu.itba.class1.exchange.HttpClient;
-import edu.itba.class1.exchange.HttpResponse;
 import kong.unirest.core.Unirest;
 
 import java.util.Map;
