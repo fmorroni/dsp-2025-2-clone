@@ -1,7 +1,7 @@
-package edu.itba.class1.boot;
+package edu.itba.class2.boot;
 
-import edu.itba.class1.exchange.CurrencyConverter;
-import edu.itba.class1.exchange.httpclient.UnirestHttpClient;
+import edu.itba.class2.exchange.CurrencyConverter;
+import edu.itba.class2.exchange.httpclient.UnirestHttpClient;
 
 public class Main {
 	public static void main(String[] args) {

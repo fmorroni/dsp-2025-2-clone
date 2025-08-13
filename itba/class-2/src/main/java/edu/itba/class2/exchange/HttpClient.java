@@ -1,4 +1,4 @@
-package edu.itba.class1.exchange;
+package edu.itba.class2.exchange;
 
 import java.util.Map;
 

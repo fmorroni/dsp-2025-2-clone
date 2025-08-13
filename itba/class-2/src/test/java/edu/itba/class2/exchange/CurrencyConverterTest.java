@@ -1,6 +1,6 @@
-package edu.itba.class1.exchange;
+package edu.itba.class2.exchange;
 
-import edu.itba.class1.exchange.exception.ConversionServerUnavailable;
+import edu.itba.class2.exchange.exception.ConversionServerUnavailable;
 import org.junit.jupiter.api.Test;
 
 import static org.hamcrest.MatcherAssert.assertThat;
