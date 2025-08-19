@@ -1,9 +1,9 @@
 package edu.itba.class1.exchange;
 
-import java.util.Map;
-
 import com.google.gson.Gson;
-import com.mashape.unirest.http.Unirest;
+import kong.unirest.core.Unirest;
+
+import java.util.Map;
 
 public class CurrencyConverter {
 
@@ -12,8 +12,7 @@ public class CurrencyConverter {
 
 			// Query the API using API Key, base currency and target currency.
 			final var response = Unirest.get("https://api.freecurrencyapi.com/v1/latest")
-					.queryString("base_currency", fromCurrency)
-					.queryString("currencies", toCurrency)
+					.queryString("base_currency", fromCurrency).queryString("currencies", toCurrency)
 					.header("accept", "application/json")
 					.header("apikey", "fca_live_tMQ4oYRmk8T587mrTdOFbTREYXjqCLRkXwJUS4C6").asJson();
 
