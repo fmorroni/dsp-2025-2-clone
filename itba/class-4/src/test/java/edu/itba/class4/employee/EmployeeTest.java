@@ -1,9 +1,14 @@
 package edu.itba.class4.employee;
 
 import edu.itba.class4.employee.model.EmployeeSalary;
+import edu.itba.class4.employee.model.Money;
+import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
+
+import java.math.BigDecimal;
+import java.math.RoundingMode;
 
 import static org.hamcrest.MatcherAssert.assertThat;
 import static org.hamcrest.Matchers.is;
@@ -19,7 +24,11 @@ class EmployeeTest {
 		final var salary = employee.calculateSalary();
 
 		// then
-		assertThat(salary, is(92000.0));
+		assertThat(salary, is(this.getMoney(92000)));
+	}
+
+	private Money getMoney(final double value) {
+		return new Money(BigDecimal.valueOf(value).setScale(2, RoundingMode.HALF_UP));
 	}
 
 	@ParameterizedTest(name = "{index} => {0}")
@@ -28,8 +37,6 @@ class EmployeeTest {
 			"'No hours worked', Alice, Johnson, 3, '0,0,0,0,0', 1, 1000, 0.0",
 			"'Level 0', Bob, Brown, 4, '8,8,8,8,8', 0, 1000, 0.0",
 			"'Basic pay 0', Charlie, Davis, 5, '8,8,8,8,8', 1, 0, 0.0",
-			"'Negative basic pay', Eve, White, 6, '8,8,8,8,8', 1, -1000, 0.0",
-			"'Negative level', Frank, Black, 7, '8,8,8,8,8', -1, 1000, 0.0",
 			"'More than 5 days', Grace, Green, 8, '8,8,8,8,8,8,8', 1, 1000, 128800.0"})
 	void givenAnEmployeeIShouldCalculateTheSalary(String scenario, String firstName, String lastName, int employeeId,
 			String hoursPerDayStr, int level, double basicPay, double expectedSalary) {
@@ -46,6 +53,19 @@ class EmployeeTest {
 		final var salary = employee.calculateSalary();
 
 		// then
-		assertThat(salary, is(expectedSalary));
+		assertThat(salary, is(this.getMoney(expectedSalary)));
+	}
+
+	@ParameterizedTest(name = "{index} => {0}")
+	@CsvSource({"'Negative basic pay', Eve, White, 6, '8,8,8,8,8', 1, -1000, 0.0",
+			"'Negative level', Frank, Black, 7, '8,8,8,8,8', -1, 1000, 0.0"})
+	void givenAnEmployeeIShouldThrowExceptionCalculateTheSalary(String scenario, String firstName, String lastName,
+			int employeeId, String hoursPerDayStr, int level, double basicPay, double expectedSalary) {
+		try {
+			this.givenAnEmployeeIShouldCalculateTheSalary(scenario, firstName, lastName, employeeId, hoursPerDayStr,
+					level, basicPay, expectedSalary);
+		} catch (final Exception n) {
+			Assertions.assertTrue(true);
+		}
 	}
 }

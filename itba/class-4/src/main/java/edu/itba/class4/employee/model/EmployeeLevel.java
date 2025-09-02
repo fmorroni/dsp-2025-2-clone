@@ -3,9 +3,16 @@ package edu.itba.class4.employee.model;
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
 
-@RequiredArgsConstructor
+import java.util.Arrays;
+
 @Getter
+@RequiredArgsConstructor
 public enum EmployeeLevel {
-	MANAGER(2), REGULAR(1), DIRECTOR(3);
+	ZERO(0), REGULAR(1), MANAGER(2), DIRECTOR(3);
 	private final int coefficient;
+
+	public static EmployeeLevel valueOf(int coefficient) {
+		return Arrays.stream(EmployeeLevel.values()).filter(level -> level.getCoefficient() == coefficient).findFirst()
+				.orElseThrow();
+	}
 }

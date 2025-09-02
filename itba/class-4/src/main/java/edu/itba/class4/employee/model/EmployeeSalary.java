@@ -15,7 +15,7 @@ public class EmployeeSalary {
 
 	public EmployeeSalary(String firstName, String lastName, int employeeId, double[] hoursPerDay, int level,
 			double basicPay) {
-		this.employee = new Employee(firstName, lastName, employeeId, EmployeeLevel.values()[level]);
+		this.employee = new Employee(firstName, lastName, employeeId, EmployeeLevel.valueOf(level));
 		this.basicPay = Money.from(basicPay);
 		this.hoursPerDay = Arrays.stream(hoursPerDay).mapToLong(hours -> (long) hours * 60)
 				.mapToObj(Duration::ofMinutes).toList();
