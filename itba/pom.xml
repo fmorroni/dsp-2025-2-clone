@@ -13,6 +13,7 @@
         <module>class-3</module>
         <module>class-4</module>
         <module>class-5</module>
+        <module>class-6</module>
     </modules>
 
     <build>

@@ -68,4 +68,16 @@ class EmployeeTest {
 			Assertions.assertTrue(true);
 		}
 	}
+
+	@Test
+	void givenAnEmployeeThatDoesOvertimeThenCalculateTheSalaryWithOvertime() {
+		// given
+		final var employee = new EmployeeSalary("John", "Doe", 1, new double[]{8, 8, 8, 8, 9}, 1, 1000);
+
+		// when
+		final var salary = employee.calculateSalary();
+
+		// then
+		assertThat(salary, is(this.getMoney(93500)));
+	}
 }

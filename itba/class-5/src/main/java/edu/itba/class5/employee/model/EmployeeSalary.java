@@ -9,6 +9,7 @@ import java.util.List;
 @RequiredArgsConstructor
 public class EmployeeSalary {
 	public static final double BASIC_SALARY_COEFFICIENT = 2.30;
+	private static final int NORMAL_HOURS = 8 * 60; // in minutes
 	private final Employee employee;
 	private final Money basicPay;
 	private final List<Duration> hoursPerDay;
@@ -23,7 +24,9 @@ public class EmployeeSalary {
 
 	public Money calculateSalary() {
 		final var totalNormalHours = this.getTotalNormalHours();
-		return this.getDailyPay().by(totalNormalHours);
+		final var extraHoursPay = this.basicPay.by(this.getExtraHours()).by(1.5);
+
+		return this.getDailyPay().by(totalNormalHours).add(extraHoursPay);
 	}
 
 	private Money getDailyPay() {
@@ -31,6 +34,12 @@ public class EmployeeSalary {
 	}
 
 	private float getTotalNormalHours() {
-		return this.hoursPerDay.stream().map(Duration::toMinutes).reduce(0L, Long::sum) / 60f;
+		return this.hoursPerDay.stream().map(Duration::toMinutes)
+				.map(hours -> hours > NORMAL_HOURS ? NORMAL_HOURS : hours).reduce(0L, Long::sum) / 60f;
+	}
+
+	private float getExtraHours() {
+		return this.hoursPerDay.stream().map(Duration::toMinutes).filter(minutes -> minutes > NORMAL_HOURS)
+				.map(minutes -> minutes - NORMAL_HOURS).reduce(0L, Long::sum) / 60f;
 	}
 }
