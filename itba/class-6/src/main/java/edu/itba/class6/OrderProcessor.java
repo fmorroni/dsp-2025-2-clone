@@ -7,7 +7,7 @@ import edu.itba.class6.payment.PayPalPayment;
 import edu.itba.class6.payment.PaymentRequest;
 import edu.itba.class6.persistence.OrderRepository;
 
-public class OrderProcessor {
+public class OrderProcessor implements OrderService {
 
 	private final CreditCardPayment creditCardPayment;
 	private final PayPalPayment payPalPayment;
@@ -33,7 +33,7 @@ public class OrderProcessor {
 			this.payPalPayment.process(request);
 		}
 
-		// Store
+		// Persistence logic
 		this.orderRepository.save(order);
 		System.out.println("Order saved in the database.");
 
@@ -45,5 +45,15 @@ public class OrderProcessor {
 			final var message = "Order confirmed. Shipping cost is: " + order.calculateShipping();
 			this.smsNotification.sendSMS(order.getPhoneNumber(), message);
 		}
+	}
+
+	@Override
+	public void sendNotification(Order order) {
+		throw new UnsupportedOperationException("Not implemented.");
+	}
+
+	@Override
+	public void validateOrder(Order order) {
+		throw new UnsupportedOperationException("Not implemented.");
 	}
 }
