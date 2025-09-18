@@ -14,6 +14,7 @@
         <module>class-4</module>
         <module>class-5</module>
         <module>class-6</module>
+        <module>class-7</module>
     </modules>
 
     <build>
