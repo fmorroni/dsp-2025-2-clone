@@ -1,5 +1,6 @@
-package edu.itba.class7.optional.model;
+package edu.itba.class7.model;
 
+import edu.itba.class7.lazy.Action;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 
@@ -19,5 +20,9 @@ public class User {
 
 	void setProfilePicture(URL profilePictureUrl) {
 		this.profilePictureUrl = profilePictureUrl.toString();
+	}
+
+	public void execute(Action action) {
+		action.execute();
 	}
 }

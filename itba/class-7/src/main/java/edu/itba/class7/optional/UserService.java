@@ -1,6 +1,7 @@
 package edu.itba.class7.optional;
 
-import edu.itba.class7.optional.model.User;
+import edu.itba.class7.model.User;
+import edu.itba.class7.thirdparty.UserRepository;
 import lombok.RequiredArgsConstructor;
 
 import java.util.Optional;

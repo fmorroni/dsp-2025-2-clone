@@ -1,5 +1,7 @@
 package edu.itba.class7.optional;
 
+import edu.itba.class7.thirdparty.UserRepository;
+
 public class OptionalMain {
 
 	public static void main(String[] args) {
