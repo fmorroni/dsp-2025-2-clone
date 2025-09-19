@@ -3,6 +3,8 @@ package edu.itba.class7.strategy;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvSource;
 
 import java.math.BigDecimal;
 import java.math.RoundingMode;
@@ -60,70 +62,16 @@ class CalculatePriceTest {
 	private static BigDecimal bigDecimalPrice(final double price) {
 		return BigDecimal.valueOf(price).setScale(2, RoundingMode.HALF_UP);
 	}
-	//
-	// @Test
-	// @DisplayName("Should calculate US tax for item below luxury threshold")
-	// void calculateFinalPrice_withUSStrategy_belowLuxuryThreshold() {
-	// // Arrange: Define the full US strategy logic.
-	// TaxCalculationStrategy usStrategy = basePrice -> {
-	// double priceWithSalesTax = basePrice * (1 + US_SALES_TAX);
-	// if (basePrice < 1000) return priceWithSalesTax;
-	// if (basePrice < 10000) return priceWithSalesTax + US_LUXURY_FEE;
-	// return priceWithSalesTax + (US_LUXURY_FEE * 2.5);
-	// };
-	// calculator.setStrategy(usStrategy);
-	// double basePrice = 500.00; // Well below $1000
-	// double expectedPrice = 500.00 * 1.08; // 540.00
-	//
-	// // Act
-	// double actualPrice = calculator.calculateFinalPrice(basePrice);
-	//
-	// // Assert
-	// assertEquals(expectedPrice, actualPrice, 0.001);
-	// }
-	//
-	// @Test
-	// @DisplayName("Should calculate US tax for item in mid-tier luxury bracket")
-	// void calculateFinalPrice_withUSStrategy_midLuxuryBracket() {
-	// // Arrange
-	// TaxCalculationStrategy usStrategy = basePrice -> {
-	// double priceWithSalesTax = basePrice * (1 + US_SALES_TAX);
-	// if (basePrice < 1000) return priceWithSalesTax;
-	// if (basePrice < 10000) return priceWithSalesTax + US_LUXURY_FEE;
-	// return priceWithSalesTax + (US_LUXURY_FEE * 2.5);
-	// };
-	// calculator.setStrategy(usStrategy);
-	// double basePrice = 4500.00; // Between $1k and $10k
-	// double expectedPrice = (4500.00 * 1.08) + 250.00; // 4860.00 + 250.00 =
-	// 5110.00
-	//
-	// // Act
-	// double actualPrice = calculator.calculateFinalPrice(basePrice);
-	//
-	// // Assert
-	// assertEquals(expectedPrice, actualPrice, 0.001);
-	// }
-	//
-	// @Test
-	// @DisplayName("Should calculate US tax for item in top-tier luxury bracket")
-	// void calculateFinalPrice_withUSStrategy_topLuxuryBracket() {
-	// // Arrange
-	// TaxCalculationStrategy usStrategy = basePrice -> {
-	// double priceWithSalesTax = basePrice * (1 + US_SALES_TAX);
-	// if (basePrice < 1000) return priceWithSalesTax;
-	// if (basePrice < 10000) return priceWithSalesTax + US_LUXURY_FEE;
-	// return priceWithSalesTax + (US_LUXURY_FEE * 2.5);
-	// };
-	// calculator.setStrategy(usStrategy);
-	// double basePrice = 12000.00; // Above $10k
-	// double expectedPrice = (12000.00 * 1.08) + (250.00 * 2.5); // 12960.00 +
-	// 625.00 = 13585.00
-	//
-	// // Act
-	// double actualPrice = calculator.calculateFinalPrice(basePrice);
-	//
-	// // Assert
-	// assertEquals(expectedPrice, actualPrice, 0.001);
-	// }
-	// }
+
+	@ParameterizedTest(name = "Base Price: {0}, Expected Final Price: {1}")
+	@CsvSource({"500.00, 540.00", "999.99, 1079.99", "1000.00, 1330.00", "4500.00, 5110.00", "12000.00, 13585.00"})
+	void calculateFinalPrice_withUSStrategy_belowLuxuryThreshold(final double basePrice, final double expectedPrice) {
+		// Act
+		final BigDecimal actualPrice = this.calculator.calculateFinalPrice(basePrice, "US");
+
+		// Assert
+		final BigDecimal expectedPriceBD = bigDecimalPrice(expectedPrice);
+		assertEquals(expectedPriceBD, actualPrice);
+	}
+
 }
