@@ -9,5 +9,11 @@ public class DecoratorExample {
 				"This is an article about java patterns. Decorator, Singleton, Factory, Observer, Strategy. "
 						+ "Other useful patterns are Adapter, Facade, Proxy, Command, Chain of Responsibility.");
 
+		final var submissionProcessor = new SubmissionProcessor(SubmissionAnalytics::analyzeKeywords,
+				SubmissionAnalytics::calculateReadability, SubmissionAnalytics::checkPlagiarism);
+		System.out.println(submissionProcessor.process(wikipediaSubmission));
+		System.out.println(submissionProcessor.process(javaSubmission));
+		System.out.println(submissionProcessor.process(submission));
+
 	}
 }

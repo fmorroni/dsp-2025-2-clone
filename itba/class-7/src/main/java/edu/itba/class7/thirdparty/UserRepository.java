@@ -2,6 +2,7 @@ package edu.itba.class7.thirdparty;
 
 import edu.itba.class7.model.User;
 
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -20,7 +21,7 @@ public class UserRepository {
 	}
 
 	public List<User> getAllUsers() {
-		return List.copyOf(users.values());
+		return new ArrayList<>(users.values());
 	}
 
 	public User findUserAsync(Long id) {
