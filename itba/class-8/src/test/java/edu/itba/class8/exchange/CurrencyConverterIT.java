@@ -1,10 +1,10 @@
 package edu.itba.class8.exchange;
 
-import edu.itba.class8.exchange.application.exchangerate.HttpExchangeRateProvider;
-import edu.itba.class8.exchange.application.exchangerate.UniRestHttpClient;
 import edu.itba.class8.exchange.application.usecase.CurrencyConverter;
 import edu.itba.class8.exchange.domain.money.Currency;
 import edu.itba.class8.exchange.domain.money.MoneyAmount;
+import edu.itba.class8.exchange.infrastructure.HttpExchangeRateProvider;
+import edu.itba.class8.exchange.infrastructure.UniRestHttpClient;
 import okhttp3.mockwebserver.MockResponse;
 import org.junit.jupiter.api.Test;
 

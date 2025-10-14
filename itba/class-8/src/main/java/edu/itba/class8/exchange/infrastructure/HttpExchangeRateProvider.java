@@ -1,9 +1,10 @@
-package edu.itba.class8.exchange.application.exchangerate;
+package edu.itba.class8.exchange.infrastructure;
 
+import edu.itba.class8.exchange.application.exchangerate.ExchangeApiConfig;
 import edu.itba.class8.exchange.domain.exchangerate.*;
+import edu.itba.class8.exchange.domain.http.HttpClient;
+import edu.itba.class8.exchange.domain.http.HttpRequest;
 import edu.itba.class8.exchange.domain.money.Currency;
-import edu.itba.class8.exchange.http.HttpClient;
-import edu.itba.class8.exchange.http.HttpRequest;
 import lombok.RequiredArgsConstructor;
 
 import java.util.Map;

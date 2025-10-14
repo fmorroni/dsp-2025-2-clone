@@ -1,10 +1,10 @@
 package edu.itba.class8.exchange.boot;
 
 import edu.itba.class8.exchange.application.exchangerate.ExchangeApiConfig;
-import edu.itba.class8.exchange.application.exchangerate.HttpExchangeRateProvider;
-import edu.itba.class8.exchange.application.exchangerate.UniRestHttpClient;
 import edu.itba.class8.exchange.application.usecase.CurrencyConverter;
 import edu.itba.class8.exchange.domain.money.MoneyAmount;
+import edu.itba.class8.exchange.infrastructure.HttpExchangeRateProvider;
+import edu.itba.class8.exchange.infrastructure.UniRestHttpClient;
 
 import static edu.itba.class8.exchange.domain.money.Currency.EUR;
 import static edu.itba.class8.exchange.domain.money.Currency.USD;

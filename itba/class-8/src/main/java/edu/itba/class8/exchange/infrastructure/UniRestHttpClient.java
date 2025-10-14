@@ -1,9 +1,9 @@
-package edu.itba.class8.exchange.application.exchangerate;
+package edu.itba.class8.exchange.infrastructure;
 
 import com.google.gson.Gson;
-import edu.itba.class8.exchange.http.HttpClient;
-import edu.itba.class8.exchange.http.HttpRequest;
-import edu.itba.class8.exchange.http.HttpResponse;
+import edu.itba.class8.exchange.domain.http.HttpClient;
+import edu.itba.class8.exchange.domain.http.HttpRequest;
+import edu.itba.class8.exchange.domain.http.HttpResponse;
 import kong.unirest.core.Unirest;
 import kong.unirest.core.UnirestException;
 import lombok.extern.slf4j.Slf4j;

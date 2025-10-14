@@ -1,4 +1,4 @@
-package edu.itba.class8.exchange.http;
+package edu.itba.class8.exchange.domain.http;
 
 import lombok.Builder;
 
