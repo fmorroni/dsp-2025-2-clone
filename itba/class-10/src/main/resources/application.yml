@@ -1,0 +1,10 @@
+server:
+  port: 10856
+  servlet:
+    context-path: /api
+
+logging:
+  level:
+    edu.itba.class9: DEBUG
+    org.springframework.web: DEBUG
+    root: INFO
