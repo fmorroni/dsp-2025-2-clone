@@ -5,6 +5,6 @@ server:
 
 logging:
   level:
-    edu.itba.class9: DEBUG
+    edu.itba.class10: DEBUG
     org.springframework.web: DEBUG
     root: INFO
