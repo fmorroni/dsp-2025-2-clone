@@ -1,0 +1,21 @@
+spring:
+  application:
+    name: Exchange
+server:
+  port: 8080
+  servlet:
+    context-path: /api
+
+logging:
+  level:
+    edu.itba.class11: DEBUG
+    org.springframework.web: DEBUG
+    root: INFO
+exchange-api:
+  http-providers:
+    - name: free-currency
+      api-key: fca_live_tMQ4oYRmk8T587mrTdOFbTREYXjqCLRkXwJUS4C6
+      base-url: https://api.freecurrencyapi.com/v1/latest
+http:
+  client: "unirest"
+  #client: "resttemplate"

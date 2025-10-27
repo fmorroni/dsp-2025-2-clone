@@ -1,0 +1,79 @@
+openapi: 3.0.3
+info:
+  title: Currency Converter API
+  version: 1.0.0
+paths:
+  /convert:
+    post:
+      summary: Convert a money amount to a single currency
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SingleConversionRequest'
+      responses:
+        '200':
+          description: Converted amount
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MoneyAmount'
+  /convert/multiple:
+    post:
+      summary: Convert a money amount to multiple currencies
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/MultipleConversionRequest'
+      responses:
+        '200':
+          description: List of converted amounts
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/MoneyAmount'
+components:
+  schemas:
+    Currency:
+      type: string
+      description: ISO 4217 currency code (e.g., USD, EUR)
+      example: USD
+    MoneyAmount:
+      type: object
+      properties:
+        currency:
+          $ref: '#/components/schemas/Currency'
+        amount:
+          type: string
+          format: decimal
+          example: "100.00"
+      required:
+        - currency
+        - amount
+    SingleConversionRequest:
+      type: object
+      properties:
+        sourceAmount:
+          $ref: '#/components/schemas/MoneyAmount'
+        targetCurrency:
+          $ref: '#/components/schemas/Currency'
+      required:
+        - moneyAmount
+        - toCurrency
+    MultipleConversionRequest:
+      type: object
+      properties:
+        moneyAmount:
+          $ref: '#/components/schemas/MoneyAmount'
+        targetCurrencies:
+          type: array
+          items:
+            $ref: '#/components/schemas/Currency'
+      required:
+        - moneyAmount
+        - targetCurrencies
