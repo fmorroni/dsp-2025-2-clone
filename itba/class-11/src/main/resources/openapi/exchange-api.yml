@@ -1,12 +1,28 @@
 openapi: 3.0.3
 info:
   title: Currency Converter API
+  description: idk
   version: 1.0.0
+
+servers:
+  - url: http://localhost:3000
+    description: Local development server
+
+tags:
+  - name: Conversion
+    description: Endpoints for single currency conversion operations
+  - name: Batch Conversion
+    description: Endpoints for multiple currency conversions
+
 paths:
   /convert:
     post:
+      tags:
+        - Conversion
+      operationId: convert-post
       summary: Convert a money amount to a single currency
       requestBody:
+        description: Single Conversion object
         required: true
         content:
           application/json:
@@ -19,10 +35,27 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/MoneyAmount'
+    get:
+      tags:
+        - Conversion
+      operationId: convert-get
+      summary: Get previously converted amount
+      responses:
+        '200':
+          description: Persisted conversion
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PersistedConversionHistory'
+
   /convert/multiple:
     post:
+      tags:
+        - Batch Conversion
+      operationId: convert-multiple-post
       summary: Convert a money amount to multiple currencies
       requestBody:
+        description: Multiple Conversion object
         required: true
         content:
           application/json:
@@ -37,13 +70,15 @@ paths:
                 type: array
                 items:
                   $ref: '#/components/schemas/MoneyAmount'
+
 components:
   schemas:
     Currency:
-      type: string
       description: ISO 4217 currency code (e.g., USD, EUR)
+      type: string
       example: USD
     MoneyAmount:
+      description: Monetary amount plus its currency
       type: object
       properties:
         currency:
@@ -55,7 +90,41 @@ components:
       required:
         - currency
         - amount
+    PersistedConversion:
+      description: Previously persisted conversion
+      type: object
+      properties:
+        date:
+          description: Date when conversion was requested in format `yyyy-mm-dd`
+          type: string
+          example: 2025-03-19
+        moneyAmountFrom:
+          $ref: '#/components/schemas/MoneyAmount'
+        moneyAmountTo:
+          $ref: '#/components/schemas/MoneyAmount'
+      required:
+        - date
+        - moneyAmountFrom
+        - moneyAmountTo
+    PersistedConversionHistory:
+      description: History of persisted conversions
+      type: array
+      items:
+        $ref: '#/components/schemas/PersistedConversion'
+      example: [
+        { 
+          date: '2025-03-19',
+          moneyAmountFrom: { currency: 'USD', amount: '100.0' },
+          moneyAmountTo: { currency: 'EUR', amount: '85.81' } 
+        }, 
+        { 
+          date: '2025-03-29',
+          moneyAmountFrom: { currency: 'USD', amount: '100.0' },
+          moneyAmountTo: { currency: 'EUR', amount: '79.12' } 
+        } 
+      ]
     SingleConversionRequest:
+      description: Request for a single monetary conversion
       type: object
       properties:
         sourceAmount:
@@ -63,9 +132,10 @@ components:
         targetCurrency:
           $ref: '#/components/schemas/Currency'
       required:
-        - moneyAmount
-        - toCurrency
+        - sourceAmount
+        - targetCurrency
     MultipleConversionRequest:
+      description: Request for multiple monetary conversions
       type: object
       properties:
         moneyAmount:
@@ -74,6 +144,7 @@ components:
           type: array
           items:
             $ref: '#/components/schemas/Currency'
+          example: [ USD, EUR ]
       required:
         - moneyAmount
         - targetCurrencies
